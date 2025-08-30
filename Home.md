@@ -2,7 +2,7 @@
 This is a basic documentation for adapting or creating mods using [Soundize](https://www.mixmods.com.br/2025/08/soundize/) system.
 
 ## Vehicles
-* [How to adapt](https://github.com/JuniorDjjr/Soundize/wiki/)
+* [How to adapt vehicles](https://github.com/JuniorDjjr/soundize/wiki/How-to-adapt-vehicles)
 
 ***
 
