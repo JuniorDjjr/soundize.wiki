@@ -109,4 +109,5 @@ The backfire time/anti lag system (ALS) especially when you release the throttle
 Extra definitions. If you don't know how flags work: Simply add the numbers on a calculator. For example, if you want flag 1 but also flag 2, add them together to get 3. It's that simple.
 
 **1:** useBackfireAsDefault: Sets backfire enabled by default (so there is no need for mods like [VehFuncs](https://www.mixmods.com.br/2023/01/sa-vehfuncs/) or [Tuning Mod](https://www.mixmods.com.br/2019/06/tuning-mod/) to enable backfire for you). This makes sense on cars that already have backfires by default, like tuned car mods or supercars.
+
 **2:** useBackfireFlames: When using backfire, include not only the sound, but also the flames (mods like VehFuncs add the flames with a `backfire`, `backfire_high`, or if none exists, `gunflash` effect).
