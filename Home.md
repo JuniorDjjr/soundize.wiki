@@ -7,4 +7,4 @@ This is a basic documentation for adapting or creating mods using [Soundize](htt
 ***
 
 ### Advanced
-* [API for coders](https://github.com/JuniorDjjr/Soundize/wiki/)
+* [API for coders](https://github.com/JuniorDjjr/soundize/wiki/API-for-coders)
