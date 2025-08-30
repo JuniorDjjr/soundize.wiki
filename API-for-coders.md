@@ -57,3 +57,78 @@ Returns the current state of the backfire, that is, whether it is emitting any s
 void Ext_SetVehicleSubDefinitionName(CVehicle * vehicle, char* pSubDefinitionName)
 ```
 Sets a subdefinition name for the vehicle to use, as explained in the [.soundize files documentation](https://github.com/JuniorDjjr/soundize/wiki/How-to-adapt-vehicles).
+
+# Examples
+
+## gta3script with CLEO+
+
+```scala
+SCRIPT_START
+{
+    LVAR_INT pSoundize pExt_GetCurrentRPM pExt_GetCurrentGear pExt_DoesVehicleSupportBackfire pExt_GetVehicleBackfireMode pExt_SetVehicleBackfireMode pExt_GetVehicleDoingBackfire
+    LVAR_INT scplayer hVeh pVeh iGear bSupportBackfire iBackfireMode iDoingBackfire
+    LVAR_FLOAT fRPM
+
+    WAIT 1000
+
+    IF GET_LOADED_LIBRARY "Soundize (Junior_Djjr).asi" (pSoundize)
+        IF NOT GET_DYNAMIC_LIBRARY_PROCEDURE "Ext_GetCurrentRPM" pSoundize pExt_GetCurrentRPM
+            PRINT_STRING_NOW "~r~Failed to get Ext_GetCurrentRPM from Soundize, update your mod." 5000
+            TERMINATE_THIS_CUSTOM_SCRIPT
+        ENDIF
+        IF NOT GET_DYNAMIC_LIBRARY_PROCEDURE "Ext_GetCurrentGear" pSoundize pExt_GetCurrentGear
+            PRINT_STRING_NOW "~r~Failed to get Ext_GetCurrentGear from Soundize, update your mod." 5000
+            TERMINATE_THIS_CUSTOM_SCRIPT
+        ENDIF
+        IF NOT GET_DYNAMIC_LIBRARY_PROCEDURE "Ext_DoesVehicleSupportBackfire" pSoundize pExt_DoesVehicleSupportBackfire
+            PRINT_STRING_NOW "~r~Failed to get Ext_DoesVehicleSupportBackfire from Soundize, update your mod." 5000
+            TERMINATE_THIS_CUSTOM_SCRIPT
+        ENDIF
+        IF NOT GET_DYNAMIC_LIBRARY_PROCEDURE "Ext_GetVehicleBackfireMode" pSoundize pExt_GetVehicleBackfireMode
+            PRINT_STRING_NOW "~r~Failed to get Ext_GetVehicleBackfireMode from Soundize, update your mod." 5000
+            TERMINATE_THIS_CUSTOM_SCRIPT
+        ENDIF
+        IF NOT GET_DYNAMIC_LIBRARY_PROCEDURE "Ext_SetVehicleBackfireMode" pSoundize pExt_SetVehicleBackfireMode
+            PRINT_STRING_NOW "~r~Failed to get Ext_SetVehicleBackfireMode from Soundize, update your mod." 5000
+            TERMINATE_THIS_CUSTOM_SCRIPT
+        ENDIF
+        IF NOT GET_DYNAMIC_LIBRARY_PROCEDURE "Ext_GetVehicleDoingBackfire" pSoundize pExt_GetVehicleDoingBackfire
+            PRINT_STRING_NOW "~r~Failed to get pExt_GetVehicleDoingBackfire from Soundize, update your mod." 5000
+            TERMINATE_THIS_CUSTOM_SCRIPT
+        ENDIF
+    ELSE
+        PRINT_STRING_NOW "~r~Soundize isn't installed." 5000
+        TERMINATE_THIS_CUSTOM_SCRIPT
+    ENDIF
+
+    GET_PLAYER_CHAR 0 (scplayer)
+
+    WHILE TRUE
+        WAIT 0
+
+        IF IS_CHAR_SITTING_IN_ANY_CAR scplayer
+            STORE_CAR_CHAR_IS_IN_NO_SAVE scplayer (hVeh)
+            GET_VEHICLE_POINTER hVeh (pVeh)
+
+            CALL_FUNCTION_RETURN pExt_GetCurrentRPM 0 0 ()(fRPM)
+            CALL_FUNCTION_RETURN pExt_GetCurrentGear 0 0 ()(iGear)
+
+            CALL_FUNCTION_RETURN pExt_DoesVehicleSupportBackfire 1 1 (pVeh)(bSupportBackfire)
+            CALL_FUNCTION_RETURN pExt_GetVehicleBackfireMode 1 1 (pVeh)(iBackfireMode)
+            CALL_FUNCTION_RETURN pExt_GetVehicleDoingBackfire 1 1 (pVeh)(iDoingBackfire)
+
+            IF IS_KEY_JUST_PRESSED VK_KEY_B
+                iBackfireMode += 1
+                IF iBackfireMode > 2
+                    iBackfireMode = 0
+                ENDIF
+                CALL_FUNCTION_RETURN pExt_SetVehicleBackfireMode 2 2 (iBackfireMode pVeh)()
+            ENDIF
+
+            PRINT_FORMATTED_NOW "RPM: %.1f Gear %i SupportBF %i BFmode %i DoingBF %i" 1000 fRPM iGear bSupportBackfire iBackfireMode iDoingBackfire
+        ENDIF
+    ENDWHILE
+
+}
+SCRIPT_END
+```
