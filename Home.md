@@ -4,6 +4,9 @@ This is a basic documentation for adapting or creating mods using [Soundize](htt
 ## Vehicles
 * [How to adapt vehicles](https://github.com/JuniorDjjr/soundize/wiki/How-to-adapt-vehicles)
 
+## General
+* [Optional parameters](https://github.com/JuniorDjjr/soundize/wiki/Optional-parameters)
+
 ***
 
 ### Advanced
