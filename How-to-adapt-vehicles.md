@@ -28,8 +28,32 @@ Normally, you won't need to configure anything.
 ```
 [Event]
 EngineExtEvent = event:/cars/<name>/engine_ext
+EngineExtVolume = 1.0
+
 BackfireExtEvent = event:/cars/<name>/backfire_ext
+BackfireExtVolume = 1.0
+
 GearExtEvent = event:/cars/<name>/gear_ext
+GearExtVolume = 1.0
+
+EngineIntEvent = event:/cars/<name>/engine_int
+EngineIntVolume = 1.0
+
+BackfireIntEvent = event:/cars/<name>/backfire_int
+BackfireIntVolume = 1.0
+
+GearIntEvent = event:/cars/<name>/gear_int
+GearIntVolume = 1.0
+
+TurboEvent = event:/cars/<name>/turbo
+TurboVolume = 1.0
+
+[Parameter]
+RPMParameter = rpms
+ThrottleParameter = throttle
+GearStateParameter = state
+TurboBoostParameter = boost
+TurboBovParameter = bov
 
 [Tweaks]
 ForceFadeDistance =
@@ -111,3 +135,5 @@ Extra definitions. If you don't know how flags work: Simply add the numbers on a
 **1: useBackfireAsDefault:** Sets backfire enabled by default (so there is no need for mods like [VehFuncs](https://www.mixmods.com.br/2023/01/sa-vehfuncs/) or [Tuning Mod](https://www.mixmods.com.br/2019/06/tuning-mod/) to enable backfire for you). This makes sense on cars that already have backfires by default, like tuned car mods or supercars.
 
 **2 : useBackfireFlames:** When using backfire, include not only the sound, but also the flames (mods like VehFuncs add the flames with a `backfire`, `backfire_high`, or if none exists, `gunflash` effect).
+
+**4 : useTurboAsDefault:** Sets turbo enabled by default. Just like `useBackfireAsDefault`.
