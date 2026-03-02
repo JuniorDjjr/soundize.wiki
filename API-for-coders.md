@@ -54,6 +54,21 @@ int Ext_GetVehicleDoingBackfire(CVehicle * vehicle)
 Returns the current state of the backfire, that is, whether it is emitting any sound and/or flames in this frame.
 
 ```
+int Ext_DoesVehicleSupportTurbo(CVehicle * vehicle)
+```
+Defines whether there is any turbo support defined on this vehicle.
+
+```
+int Ext_GetVehicleTurbo(CVehicle * vehicle)
+```
+Gets the value that tells if this vehicle is set to use turbo.
+
+```
+float Ext_GetVehicleTurboBoost(CVehicle * vehicle)
+```
+Gets the turbo pressure value, from 0.0 to 1.0, useful for dashboard gauge mods.
+
+```
 void Ext_SetVehicleSubDefinitionName(CVehicle * vehicle, char* pSubDefinitionName)
 ```
 Sets a subdefinition name for the vehicle to use, as explained in the [.soundize files documentation](https://github.com/JuniorDjjr/soundize/wiki/How-to-adapt-vehicles).
