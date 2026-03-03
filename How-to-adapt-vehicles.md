@@ -87,8 +87,8 @@ The format of this file is similar to the standard .ide/.ipl/dat/cfg of GTA San 
 version 1
 
 vehicle
-# Definition	# Bank name				Volume		RPM min		RPM max		RPM gear	RPM up		RPM down	Gear time (ms)	Backfire (ms)	Flags
-<filename>      "example_bank_name"     1.0 		1500		6000		4500        40			45			10			    1000			0
+# Definition	# Bank name				Volume		RPM min		RPM max		RPM gear	RPM up		RPM down	Gear time (ms)	Backfire (ms)	Turbo BlowOff	Flags
+<filename>      "example_bank_name"     1.0 		1500		6000		4500        40			45			10			    1000		1.5		0
 end
 ```
 
@@ -127,6 +127,10 @@ The time in milliseconds it takes for the gear to shift. In automatic transmissi
 #### Backfire (ms)
 
 The backfire time/anti lag system (ALS) especially when you release the throttle. Using 0 disables backfire support.
+
+#### Turbo BlowOff
+
+How fast is the BOV, that is, how fast the turbo pressure decays. Use high values if the vehicle bank is delaying to play the BOV sound.
 
 #### Flags
 
