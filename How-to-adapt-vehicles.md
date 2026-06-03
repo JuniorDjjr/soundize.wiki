@@ -46,7 +46,8 @@ GearIntEvent = event:/cars/<name>/gear_int
 GearIntVolume = 1.0
 
 TurboEvent = event:/cars/<name>/turbo
-TurboVolume = 1.0
+TurboExtVolume = 1.0
+TurboIntVolume = 1.0
 
 [Parameter]
 RPMParameter = rpms
