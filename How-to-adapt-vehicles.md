@@ -90,6 +90,10 @@ version 1
 vehicle
 # Definition	# Bank name				Volume		RPM min		RPM max		RPM gear	RPM up		RPM down	Gear time (ms)	Backfire (ms)	Turbo BlowOff	Flags
 <filename>      "example_bank_name"     1.0 		1500		6000		4500        40			45			10			    1000		1.5		0
+
+# Example for planes, helicopters and boats:
+# Definition	# Bank name				Volume		RPM min		RPM max		RPM mult	RPM up		RPM down	(unused)		(unused)	(unused)			Flags
+<filename>      "example_bank_name"          1.5		1000		15000		0.5       	200			200			500			    0			0					0
 end
 ```
 
